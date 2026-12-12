@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Riko, your personal AI assistant.">
+  <title>Riko | Personal Assistant</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">R</div>
+      <div class="brand-copy"><h1>RIKO</h1><p>YOUR PERSONAL ASSISTANT</p></div>
+      <div class="status"><span class="pulse"></span><span id="connection">LOCAL MODE</span></div>
+    </header>
+
+    <main>
+      <section class="welcome panel">
+        <div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div>
+        <h2>Yo. I'm <span>Riko.</span></h2>
+        <p>Your assistant is taking shape. I can save notes locally, keep a simple conversation on this device, and help you plan the next integrations.</p>
+        <div class="welcome-actions">
+          <button class="primary" id="startVoice">🎙 Talk to Riko</button>
+          <button class="secondary" id="installBtn" hidden>Install app</button>
+        </div>
+        <p class="small" id="voiceStatus">Voice input depends on browser support. Text chat always works.</p>
+      </section>
+
+      <section class="grid">
+        <article class="panel mini-card">
+          <div class="card-icon">🧠</div><div><h3>Local memory</h3><p id="memoryCount">0 saved notes</p></div>
+          <span class="tag good">ON DEVICE</span>
+        </article>
+        <article class="panel mini-card">
+          <div class="card-icon">📡</div><div><h3>Connectivity</h3><p id="networkText">Checking connection…</p></div>
+          <span class="tag" id="networkTag">CHECKING</span>
+        </article>
+      </section>
+
+      <section class="panel chat-panel">
+        <div class="section-heading"><div><div class="eyebrow">CONVERSATION</div><h2>Talk to Riko</h2></div><button class="text-button" id="clearChat">Clear chat</button></div>
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="message riko"><div class="avatar">R</div><div class="bubble"><b>Riko</b><p>I'm here. This first version works locally. Try saying hello, or tell me to remember something.</p></div></div>
+        </div>
+        <form id="chatForm" class="composer">
+          <input id="userInput" type="text" autocomplete="off" placeholder="Message Riko…" aria-label="Message Riko">
+          <button class="send" type="submit" aria-label="Send message">➤</button>
+        </form>
+        <p class="small privacy">Your notes and chat history stay in this browser's local storage. This prototype does not connect to email, WhatsApp, or trading accounts yet.</p>
+      </section>
+
+      <section class="panel memory-panel">
+        <div class="section-heading"><div><div class="eyebrow">PERSONAL MEMORY</div><h2>Saved notes</h2></div><button class="text-button" id="addNote">＋ Add note</button></div>
+        <div id="notes" class="notes-list"><p class="empty">No notes saved yet.</p></div>
+      </section>
+
+      <section class="panel roadmap">
+        <div class="eyebrow">BUILD STATUS</div><h2>Riko's roadmap</h2>
+        <div class="roadmap-item active"><span>01</span><div><b>Dashboard foundation</b><p>In progress: chat, local notes, installable shell.</p></div><em>NOW</em></div>
+        <div class="roadmap-item"><span>02</span><div><b>Local AI brain</b><p>Choose a small model that can run on suitable hardware.</p></div><em>NEXT</em></div>
+        <div class="roadmap-item"><span>03</span><div><b>Voice and wake phrase</b><p>Improve speech input, spoken replies and investigate “Yo Riko”.</p></div><em>LATER</em></div>
+        <div class="roadmap-item"><span>04</span><div><b>Email and trading connections</b><p>Add secure integrations and permission-controlled actions.</p></div><em>LATER</em></div>
+      </section>
+    </main>
+    <footer>RIKO • BUILD 0.1 • A WORK IN PROGRESS</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
